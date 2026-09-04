@@ -1,0 +1,286 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CHRONIVA white minimal luxury design system */
+
+@layer base {
+  :root {
+    /* White minimal luxury theme */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 8%;
+
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+
+    --primary: 0 0% 8%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 8%;
+
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 0 0% 8%;
+    --accent-foreground: 0 0% 100%;
+
+    --luxury: 0 72% 45%;
+    --luxury-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 0 0% 8%;
+
+    --radius: 0rem;
+    
+    /* Luxury gradients and shadows */
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(0 0% 98%) 100%);
+    --gradient-overlay: linear-gradient(to top, hsl(0 0% 0% / 0.5) 0%, transparent 50%);
+    --gradient-luxury: linear-gradient(135deg, hsl(0 72% 45%), hsl(0 60% 35%));
+    --shadow-luxury: 0 4px 60px -12px hsl(0 72% 45% / 0.3);
+    --shadow-card: 0 4px 30px -8px hsl(0 0% 0% / 0.08);
+    --shadow-elegant: 0 30px 80px -20px hsl(0 0% 0% / 0.15);
+    --shadow-subtle: 0 2px 20px -4px hsl(0 0% 0% / 0.05);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 8%;
+    --sidebar-primary: 0 72% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 96%;
+    --sidebar-accent-foreground: 0 0% 8%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 0 0% 8%;
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 0% 95%;
+    --primary-foreground: 0 0% 4%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 55%;
+
+    --accent: 0 70% 35%;
+    --accent-foreground: 0 0% 95%;
+
+    --luxury: 0 72% 45%;
+    --luxury-foreground: 0 0% 95%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 0 0% 83.9%;
+    
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 8%) 0%, hsl(0 0% 4%) 100%);
+    --gradient-overlay: linear-gradient(to top, hsl(0 0% 0% / 0.7) 0%, transparent 50%);
+    --gradient-luxury: linear-gradient(135deg, hsl(0 72% 45%), hsl(0 60% 35%));
+    --shadow-luxury: 0 4px 60px -12px hsl(0 72% 45% / 0.5);
+    --shadow-card: 0 4px 30px -8px hsl(0 0% 0% / 0.5);
+    --shadow-elegant: 0 30px 80px -20px hsl(0 0% 0% / 0.6);
+    --shadow-subtle: 0 2px 20px -4px hsl(0 0% 0% / 0.3);
+    
+    --sidebar-background: 0 0% 4%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 0 72% 45%;
+    --sidebar-primary-foreground: 0 0% 4%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 0 0% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  /* Elegant underline animation for links */
+  .nav-link {
+    @apply relative;
+  }
+  
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-[1px] bg-foreground scale-x-0 origin-right transition-transform duration-300 ease-out;
+  }
+  
+  .nav-link:hover::after {
+    @apply scale-x-100 origin-left;
+  }
+
+  /* Light nav link for dark backgrounds */
+  .nav-link-light::after {
+    @apply bg-white;
+  }
+
+  /* Smooth image zoom */
+  .image-zoom {
+    @apply transition-transform duration-700 ease-out;
+  }
+  
+  .image-zoom:hover {
+    @apply scale-105;
+  }
+
+  /* Fade up animation */
+  .fade-up {
+    @apply opacity-0 translate-y-8;
+    animation: fadeUp 1s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Fade in animation */
+  .fade-in {
+    @apply opacity-0;
+    animation: fadeIn 1.2s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Stagger children animations */
+  .stagger-children > * {
+    @apply opacity-0 translate-y-6;
+    animation: fadeUp 0.7s ease-out forwards;
+  }
+
+  .stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+  .stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+  .stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+  .stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+  .stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+  .stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+  .stagger-children > *:nth-child(7) { animation-delay: 0.7s; }
+  .stagger-children > *:nth-child(8) { animation-delay: 0.8s; }
+
+  /* Hero gradient overlay */
+  .hero-overlay {
+    background: var(--gradient-overlay);
+  }
+
+  /* Parallax scroll effect placeholder */
+  .parallax {
+    @apply will-change-transform;
+  }
+
+  /* Elegant button hover */
+  .btn-elegant {
+    @apply relative overflow-hidden;
+  }
+
+  .btn-elegant::before {
+    content: '';
+    @apply absolute inset-0 bg-foreground translate-y-full transition-transform duration-300 ease-out;
+  }
+
+  .btn-elegant:hover::before {
+    @apply translate-y-0;
+  }
+
+  .btn-elegant span {
+    @apply relative z-10 transition-colors duration-300;
+  }
+
+  .btn-elegant:hover span {
+    @apply text-background;
+  }
+
+  /* Glass effect - light version */
+  .glass {
+    @apply bg-background/90 backdrop-blur-xl;
+  }
+
+  /* Glass dark - for overlaying on images */
+  .glass-dark {
+    @apply bg-foreground/90 backdrop-blur-xl;
+  }
+
+  /* Text reveal animation */
+  .text-reveal {
+    @apply overflow-hidden;
+  }
+
+  .text-reveal span {
+    @apply inline-block translate-y-full;
+    animation: textReveal 0.8s ease-out forwards;
+  }
+
+  @keyframes textReveal {
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  /* Scale animation on scroll */
+  .scale-up {
+    @apply opacity-0 scale-95;
+    animation: scaleUp 0.8s ease-out forwards;
+  }
+
+  @keyframes scaleUp {
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Elegant card hover */
+  .card-hover {
+    @apply transition-all duration-500;
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-2;
+    box-shadow: var(--shadow-elegant);
+  }
+
+  /* Subtle hover lift */
+  .hover-lift {
+    @apply transition-transform duration-300;
+  }
+
+  .hover-lift:hover {
+    @apply -translate-y-1;
+  }
+}
